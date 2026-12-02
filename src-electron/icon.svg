@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect x="6" y="6" width="244" height="244" rx="56" fill="#F7F4EC" stroke="#E3DCCB" stroke-width="2"/>
+  <g transform="translate(16 -8)"><g transform="rotate(-27 128 214)">
+      <rect x="81" y="66" width="94" height="124" rx="14"
+        fill="#4E937C" stroke="#F7F4EC" stroke-width="3"/>
+      
+    </g><g transform="rotate(-14 128 214)">
+      <rect x="81" y="66" width="94" height="124" rx="14"
+        fill="#42806B" stroke="#F7F4EC" stroke-width="3"/>
+      
+    </g><g transform="rotate(-1 128 214)">
+      <rect x="81" y="66" width="94" height="124" rx="14"
+        fill="#376E5B" stroke="#F7F4EC" stroke-width="3"/>
+      
+    </g><g transform="rotate(12 128 214)">
+      <rect x="81" y="66" width="94" height="124" rx="14"
+        fill="#2C5A4A" stroke="#F7F4EC" stroke-width="0"/>
+      <path d="M128 97
+    C129.9285 120.49 133.51 124.0715 157 126
+    C133.51 127.9285 129.9285 131.51 128 155
+    C126.0715 131.51 122.49 127.9285 99 126
+    C122.49 124.0715 126.0715 120.49 128 97 Z"
+    fill="#E9B24A"/>
+    </g></g>
+</svg>

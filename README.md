@@ -2,7 +2,9 @@
 
 把值得留存的微信公众号文章链接丢进来，自动抓取并用视觉大模型把内容**拆解成一张张"可复制的灵感卡片"**——配色（含色值）、网址、GitHub 项目、提示词、方法论笔记——形成可检索、可校验、可持续积累的本地灵感库。
 
-**v2.6.1** 修复液态玻璃的按钮质感与分类卡反射、吸顶标题透字、来源图片居中，并让裁剪按图片方向校正、四周留边。下载见 [v2.6.1 Release](https://github.com/everalone/inspiration-collector/releases/tag/v2.6.1)，完整变化见 [版本说明](docs/releases/v2.6.1.md)。
+**v2.6.2** 重做应用图标为四张卡逆时针展开的扇形，统一应用名为「灵感收集」，并让收件箱连接失败时显示具体原因与错误码。下载见 [v2.6.2 Release](https://github.com/everalone/inspiration-collector/releases/tag/v2.6.2)，完整变化见 [版本说明](docs/releases/v2.6.2.md)。
+
+**v2.6.1** 修复液态玻璃的按钮质感与分类卡反射、吸顶标题透字、来源图片居中，并让裁剪按图片方向校正、四周留边。完整变化见 [版本说明](docs/releases/v2.6.1.md)。
 
 **v2.6.0** 新增暖纸编辑、液态玻璃、冷灰专业三套可选主题，明暗跟随系统，并重排顶栏、列表与详情布局。变化见 [版本说明](docs/releases/v2.6.0.md)。
 
@@ -38,10 +40,10 @@
 
 ## 安装
 
-从 [v2.6.1 Release](https://github.com/everalone/inspiration-collector/releases/tag/v2.6.1) 下载（Windows x64，安装包未做代码签名；核对下载来源后，可在 SmartScreen 的「更多信息」中选择「仍要运行」）：
+从 [v2.6.2 Release](https://github.com/everalone/inspiration-collector/releases/tag/v2.6.2) 下载（Windows x64，安装包未做代码签名；核对下载来源后，可在 SmartScreen 的「更多信息」中选择「仍要运行」）：
 
-- [InspirationCollector-Portable-2.6.1.exe](https://github.com/everalone/inspiration-collector/releases/download/v2.6.1/InspirationCollector-Portable-2.6.1.exe)：**绿色单文件，双击即用**，无需安装；
-- [InspirationCollector-Setup-2.6.1.exe](https://github.com/everalone/inspiration-collector/releases/download/v2.6.1/InspirationCollector-Setup-2.6.1.exe)：安装版，带开始菜单/桌面快捷方式，可选安装目录。
+- [InspirationCollector-Portable-2.6.2.exe](https://github.com/everalone/inspiration-collector/releases/download/v2.6.2/InspirationCollector-Portable-2.6.2.exe)：**绿色单文件，双击即用**，无需安装；
+- [InspirationCollector-Setup-2.6.2.exe](https://github.com/everalone/inspiration-collector/releases/download/v2.6.2/InspirationCollector-Setup-2.6.2.exe)：安装版，带开始菜单/桌面快捷方式，可选安装目录。
 
 两个版本数据互通（都存 `%AppData%\灵感收集\`）。
 

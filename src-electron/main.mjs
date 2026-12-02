@@ -15,6 +15,8 @@ const VERSION = toReleaseVersion(app.getVersion());
 app.setAppUserModelId("com.p016.inspiration-collector");
 
 const icon = nativeImage.createFromPath(path.join(ROOT, "src-electron", "icon.png"));
+// Windows scales the tray image itself, so hand it a 32px source instead of the 256px app icon.
+const trayIcon = nativeImage.createFromPath(path.join(ROOT, "src-electron", "icon-tray.png"));
 const startHidden = process.argv.includes("--hidden");
 // Isolated package checks exercise real startup without consuming the user's clipboard.
 const runtimeCheck = process.argv.includes("--runtime-check");
@@ -199,7 +201,7 @@ function createWindow() {
 }
 
 function createTray() {
-  tray = new Tray(icon);
+  tray = new Tray(trayIcon.isEmpty() ? icon : trayIcon);
   tray.setToolTip("灵感收集");
   const menu = Menu.buildFromTemplate([
     { label: "显示卡片墙", click: () => showWindow() },
