@@ -63,6 +63,47 @@ class InboxHttpError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
 
+/** fetch() collapses every transport failure into "fetch failed"; keep the real cause readable. */
+const NETWORK_FAILURE_HINTS: Record<string, string> = {
+  ERR_TLS_CERT_ALTNAME_INVALID: "服务器证书不包含收件箱的域名或 IP，请检查反向代理证书或改用证书覆盖的地址",
+  ERR_TLS_CERT_SIGNATURE_ALGORITHM_UNSUPPORTED: "服务器证书的签名算法不受支持",
+  CERT_HAS_EXPIRED: "服务器证书已过期",
+  CERT_NOT_YET_VALID: "服务器证书尚未生效",
+  DEPTH_ZERO_SELF_SIGNED_CERT: "服务器使用自签名证书，系统不信任",
+  SELF_SIGNED_CERT_IN_CHAIN: "服务器证书链含不受信任的自签名证书",
+  UNABLE_TO_VERIFY_LEAF_SIGNATURE: "无法验证服务器证书，请检查反向代理证书链",
+  UNABLE_TO_GET_ISSUER_CERT_LOCALLY: "服务器证书缺少中间证书",
+  ENOTFOUND: "收件箱域名解析失败，请检查地址与 DNS",
+  EAI_AGAIN: "收件箱域名暂时无法解析",
+  ECONNREFUSED: "收件箱服务拒绝连接，请确认服务已启动且端口已开放",
+  ECONNRESET: "收件箱连接被重置",
+  ETIMEDOUT: "连接收件箱超时",
+  UND_ERR_CONNECT_TIMEOUT: "连接收件箱超时",
+  EHOSTUNREACH: "无法访问收件箱服务器，网络不可达",
+  ENETUNREACH: "无法访问收件箱服务器，网络不可达",
+  EPROTO: "与收件箱的 TLS 握手失败",
+};
+
+function networkFailureCode(error: unknown): string | null {
+  let current: unknown = error instanceof Error ? (error as { cause?: unknown }).cause : undefined;
+  for (let depth = 0; current !== null && current !== undefined && depth < 6; depth++) {
+    const code = (current as { code?: unknown }).code;
+    if (typeof code === "string" && code) return code;
+    current = (current as { cause?: unknown }).cause;
+  }
+  return null;
+}
+
+function describeTransportError(error: unknown): string | null {
+  const message = error instanceof Error ? error.message : String(error);
+  const code = networkFailureCode(error);
+  if (code) {
+    const hint = NETWORK_FAILURE_HINTS[code] ?? "收件箱连接失败";
+    return `${hint}（${code}）`;
+  }
+  return /^fetch failed$/i.test(message) ? "收件箱连接失败，未取得具体网络错误" : null;
+}
+
 export interface InboxClientOptions {
   readConfig?: () => InboxConfig;
   dataDir?: string;
@@ -128,7 +169,10 @@ export function createInboxClient(options: InboxClientOptions = {}) {
   }
 
   function errorMessage(error: unknown, requestSecrets: string[] = []): string {
-    let message = options.sanitizeError ? options.sanitizeError(error) : error instanceof Error ? error.message : String(error);
+    const hint = describeTransportError(error);
+    let message = options.sanitizeError
+      ? (hint ?? options.sanitizeError(error))
+      : (hint ?? (error instanceof Error ? error.message : String(error)));
     // Use this client's injected config only; isolated tests must never load a real user's key.
     const cfg = readConfig();
     for (const secret of [cfg.inboxToken, cfg.apiKey, ...requestSecrets]) {

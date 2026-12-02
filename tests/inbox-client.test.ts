@@ -233,3 +233,28 @@ test("failure list and outgoing failure receipts apply redaction without reading
     assert.equal(Object.hasOwn(outgoing, "title"), false);
   } finally { await fs.rm(dataDir, { recursive: true, force: true }); }
 });
+
+test("transport failures report the real TLS or DNS cause instead of a bare fetch failed", async () => {
+  const dataDir = await fs.mkdtemp(path.join(os.tmpdir(), "inbox-transport-error-test-"));
+  const failingFetch = (code: string) => (async () => {
+    throw new TypeError("fetch failed", { cause: Object.assign(new Error("underlying transport error"), { code }) });
+  }) as typeof fetch;
+  try {
+    const tlsClient = createInboxClient({ dataDir, readConfig, fetch: failingFetch("ERR_TLS_CERT_ALTNAME_INVALID"),
+      collect: async () => collected });
+    await assert.rejects(tlsClient.drain(), (error: Error) => {
+      assert.match(error.message, /证书/);
+      assert.match(error.message, /ERR_TLS_CERT_ALTNAME_INVALID/);
+      assert.doesNotMatch(error.message, /^fetch failed$/);
+      return true;
+    });
+    const tlsStatus = tlsClient.status();
+    assert.equal(tlsStatus.connection, "error");
+    assert.match(tlsStatus.lastError ?? "", /服务器证书不包含收件箱的域名或 IP/);
+    assert.equal(JSON.stringify(tlsStatus).includes("test-only"), false);
+
+    const dnsClient = createInboxClient({ dataDir, readConfig, fetch: failingFetch("ENOTFOUND") });
+    await assert.rejects(dnsClient.drain(), /域名解析失败.*（ENOTFOUND）/);
+    assert.match(dnsClient.status().lastError ?? "", /域名解析失败/);
+  } finally { await fs.rm(dataDir, { recursive: true, force: true }); }
+});
