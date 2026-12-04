@@ -1,7 +1,7 @@
 {
   "name": "inspiration-collector",
   "productName": "灵感收集",
-  "version": "2.6.2",
+  "version": "0.2.6+2",
   "private": true,
   "type": "module",
   "main": "src-electron/main.mjs",
@@ -15,8 +15,8 @@
     "serve": "tsx cli.ts serve"
   },
   "build": {
-    "buildVersion": "2.6.2",
-    "buildNumber": "0",
+    "buildVersion": "0.2.6.2",
+    "buildNumber": "2",
     "appId": "com.p016.inspiration-collector",
     "productName": "灵感收集",
     "directories": {

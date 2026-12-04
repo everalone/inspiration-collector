@@ -2,11 +2,11 @@
 
 把值得留存的微信公众号文章链接丢进来，自动抓取并用视觉大模型把内容**拆解成一张张"可复制的灵感卡片"**——配色（含色值）、网址、GitHub 项目、提示词、方法论笔记——形成可检索、可校验、可持续积累的本地灵感库。
 
-**v2.6.2** 重做应用图标为四张卡逆时针展开的扇形，统一应用名为「灵感收集」，并让收件箱连接失败时显示具体原因与错误码。下载见 [v2.6.2 Release](https://github.com/everalone/inspiration-collector/releases/tag/v2.6.2)，完整变化见 [版本说明](docs/releases/v2.6.2.md)。
+**v0.2.6.2** 重做应用图标为四张卡逆时针展开的扇形，统一应用名为「灵感收集」，并让收件箱连接失败时显示具体原因与错误码。下载见 [v0.2.6.2 Release](https://github.com/everalone/inspiration-collector/releases/tag/v0.2.6.2)，完整变化见 [版本说明](docs/releases/v0.2.6.2.md)。
 
-**v2.6.1** 修复液态玻璃的按钮质感与分类卡反射、吸顶标题透字、来源图片居中，并让裁剪按图片方向校正、四周留边。完整变化见 [版本说明](docs/releases/v2.6.1.md)。
+**v0.2.6.1** 修复液态玻璃的按钮质感与分类卡反射、吸顶标题透字、来源图片居中，并让裁剪按图片方向校正、四周留边。完整变化见 [版本说明](docs/releases/v0.2.6.1.md)。
 
-**v2.6.0** 新增暖纸编辑、液态玻璃、冷灰专业三套可选主题，明暗跟随系统，并重排顶栏、列表与详情布局。变化见 [版本说明](docs/releases/v2.6.0.md)。
+**v0.2.6** 新增暖纸编辑、液态玻璃、冷灰专业三套可选主题，明暗跟随系统，并重排顶栏、列表与详情布局。变化见 [版本说明](docs/releases/v0.2.6.md)。
 
 ![暖纸编辑主题](docs/screenshot-paper.png)
 
@@ -40,10 +40,10 @@
 
 ## 安装
 
-从 [v2.6.2 Release](https://github.com/everalone/inspiration-collector/releases/tag/v2.6.2) 下载（Windows x64，安装包未做代码签名；核对下载来源后，可在 SmartScreen 的「更多信息」中选择「仍要运行」）：
+从 [v0.2.6.2 Release](https://github.com/everalone/inspiration-collector/releases/tag/v0.2.6.2) 下载（Windows x64，安装包未做代码签名；核对下载来源后，可在 SmartScreen 的「更多信息」中选择「仍要运行」）：
 
-- [InspirationCollector-Portable-2.6.2.exe](https://github.com/everalone/inspiration-collector/releases/download/v2.6.2/InspirationCollector-Portable-2.6.2.exe)：**绿色单文件，双击即用**，无需安装；
-- [InspirationCollector-Setup-2.6.2.exe](https://github.com/everalone/inspiration-collector/releases/download/v2.6.2/InspirationCollector-Setup-2.6.2.exe)：安装版，带开始菜单/桌面快捷方式，可选安装目录。
+- [InspirationCollector-Portable-0.2.6.2.exe](https://github.com/everalone/inspiration-collector/releases/download/v0.2.6.2/InspirationCollector-Portable-0.2.6.2.exe)：**绿色单文件，双击即用**，无需安装；
+- [InspirationCollector-Setup-0.2.6.2.exe](https://github.com/everalone/inspiration-collector/releases/download/v0.2.6.2/InspirationCollector-Setup-0.2.6.2.exe)：安装版，带开始菜单/桌面快捷方式，可选安装目录。
 
 两个版本数据互通（都存 `%AppData%\灵感收集\`）。
 
@@ -93,29 +93,29 @@ npm run dist    # 打包 Setup + Portable（输出到 release/）
 
 ### 组件与布局规格
 
-**v2.5.0** 汇总本地 v0.2.4.2–v0.2.4.4 已验收的组件同步、分类卡间距和失败记录删除；这些本地阶段不单独公开发布。分类卡从左到右排列，横向8px、换行17px固定间距。见[完整版本说明](docs/releases/v2.5.0.md)。
+**v0.2.5** 汇总本地 v0.2.4.2–v0.2.4.4 已验收的组件同步、分类卡间距和失败记录删除；这些本地阶段不单独公开发布。分类卡从左到右排列，横向8px、换行17px固定间距。见[完整版本说明](docs/releases/v0.2.5.md)。
 
-[组件设计规格说明书](component-spec.md)以2026-11-11确认的Figma组件为设计基线，覆盖尺寸、颜色、文字、状态、组合与布局规则，并标明尚未定义的部分。2026-11-12已同步按钮、输入状态、分类标签、文章/配色卡、分类统计卡、弹窗与画廊；v2.5.0安装包包含这些界面修改。
+[组件设计规格说明书](component-spec.md)以2026-11-11确认的Figma组件为设计基线，覆盖尺寸、颜色、文字、状态、组合与布局规则，并标明尚未定义的部分。2026-11-12已同步按钮、输入状态、分类标签、文章/配色卡、分类统计卡、弹窗与画廊；v0.2.5安装包包含这些界面修改。
 
 新规格样式集中在 `viewer/components.css`，加载在既有布局样式之后；尚未定义的键盘、重试、任务和响应式行为继续使用原实现。字体优先使用本机Noto Sans SC，缺少时回退微软雅黑/Segoe UI，不联网加载。隔离视觉验收运行 `node_modules/.bin/electron scripts/verify-components.cjs`，覆盖三套主题 × 明暗 × 1440/980，模拟数据截图与尺寸记录写入 `data/ui-check-20261124/`，不访问正式数据库或模型。
 
 **2026-11-24 界面改版**：新增三套可选主题与流体布局。`viewer/theme-init.js` 在首帧前写入 `data-skin` / `data-mode`；颜色、字体与主题结构集中在 `viewer/theme.css`，新布局骨架在 `viewer/skin.css`（加载在既有样式之后）。设置 → 外观可选择暖纸编辑（默认）、液态玻璃、冷灰专业，以及跟随系统/浅色/深色。顶栏从 208px 收到约 146px；文章卡不再固定 328×156，分类统计改为自适应栅格；主操作、界面操作与内容操作按角色分层。动效统一 150–350ms 并尊重减少动态效果。原 Figma 固定像素规格（§7.1、§7.2）由 `component-spec.md` 第 14 节取代。
 
-**v2.5.1** 按最新Figma任务组件将删除/重试按钮调整为64×24/48×24，与最后一行说明底部对齐；分类文章改为单击预览、双击进入。O04样式的Toast以180ms淡入淡出，提示「单击预览卡片，双击可进入」并停留约3秒。变化与验证范围见[版本说明](docs/releases/v2.5.1.md)。
+**v0.2.5.1** 按最新Figma任务组件将删除/重试按钮调整为64×24/48×24，与最后一行说明底部对齐；分类文章改为单击预览、双击进入。O04样式的Toast以180ms淡入淡出，提示「单击预览卡片，双击可进入」并停留约3秒。变化与验证范围见[版本说明](docs/releases/v0.2.5.1.md)。
 
-[Figma视觉验证原型](https://www.figma.com/design/HfHdEVOq8WrzSG9LOgoN0O?node-id=6-2)已于2026-11-13按v2.5.0反向同步：包含9个界面/尺寸对照、11个浮层、60个母组件和8个变体集。分类卡固定间距、失败记录删除与删除后状态、列表范围说明均已回写；[组件页](https://www.figma.com/design/HfHdEVOq8WrzSG9LOgoN0O?node-id=43-872)补充两卡靠左与任务操作示例。具体规则与验证范围见规格第7.3、8.2及12节。
+[Figma视觉验证原型](https://www.figma.com/design/HfHdEVOq8WrzSG9LOgoN0O?node-id=6-2)已于2026-11-13按v0.2.5反向同步：包含9个界面/尺寸对照、11个浮层、60个母组件和8个变体集。分类卡固定间距、失败记录删除与删除后状态、列表范围说明均已回写；[组件页](https://www.figma.com/design/HfHdEVOq8WrzSG9LOgoN0O?node-id=43-872)补充两卡靠左与任务操作示例。具体规则与验证范围见规格第7.3、8.2及12节。
 
 ### 发版（维护者）
 
-在明确决定发布后，推送形如 `v2.5.0` 的标签，GitHub Actions 在 Windows 执行类型检查、回归测试、打包、包内容边界、打包运行时以及 Portable 重复启动后的图片加载检查，通过后创建 Release。发布包含 **4 个文件：Setup、Portable、`latest.yml`、`update.json`**；`update.json` 记录安装包版本、下载地址、大小与 SHA-256，供应用检查和校验更新。正文来自对应的 `docs/releases/<标签>.md`。发布记录以 GitHub 实际结果为准。
+在明确决定发布后，推送形如 `v0.2.5` 的标签，GitHub Actions 在 Windows 执行类型检查、回归测试、打包、包内容边界、打包运行时以及 Portable 重复启动后的图片加载检查，通过后创建 Release。发布包含 **4 个文件：Setup、Portable、`latest.yml`、`update.json`**；`update.json` 记录安装包版本、下载地址、大小与 SHA-256，供应用检查和校验更新。正文来自对应的 `docs/releases/<标签>.md`。发布记录以 GitHub 实际结果为准。
 
 四段补丁版本在 npm 中写为合法 SemVer `0.2.4+1`，由 `src-electron/version.mjs` 转为对外的 `0.2.4.1`；`package-lock.json` 同步内部版本，`build.buildVersion` 为外部版本，`build.buildNumber` 为第四段。标签和文件名使用外部版本，CI 校验映射一致。不要用 `npm version` 写入 `+1`（当前 npm 会剥离该部分）。当前 electron-builder 26.15.3 的 `portable.unpackDirName: true` 表示每次启动独立解压；升级构建工具时必须重跑实际 Portable 双启动测试。
 
 ```bash
 # 1. 同步 package.json、package-lock.json 和版本说明，提交并推到 main
 # 2. 打同名标签并推送
-git tag v2.5.0
-git push origin v2.5.0
+git tag v0.2.5
+git push origin v0.2.5
 ```
 
 ## 使用
